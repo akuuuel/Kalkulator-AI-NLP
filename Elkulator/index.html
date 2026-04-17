@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ELkulator — Kalkulator Pintar Multi-Fitur</title>
+  <meta name="description" content="Platform kalkulator pintar modern dengan fitur NLP penyelesai soal cerita, kalkulator diskon, jarak, konversi satuan, dan keuangan." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ===== SIDEBAR ===== -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <div class="logo">
+        <span class="logo-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+        </span>
+        <span class="logo-text">ELkulator</span>
+      </div>
+      <button class="sidebar-close" id="sidebarClose" aria-label="Tutup Sidebar">✕</button>
+    </div>
+
+    <nav class="sidebar-nav">
+      <p class="nav-section-label">FITUR UTAMA</p>
+      <a href="#" class="nav-item active" data-section="nlp" id="nav-nlp">
+        <span class="nav-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5a3 3 0 1 0-5.997.125 4 4 0 0 0-2.526 5.77 4 4 0 0 0 .52 5.586 3.001 3.001 0 0 0 5.4 1.516c.14.004.28.006.42.006q.145 0 .285-.002c1.78.36 3.51-.72 4.1-2.42A4 4 0 0 0 16 11.5a4 4 0 0 0-1.474-3.1 3 3 0 0 0-2.525-3.4H12z"/><path d="M12 18.5V13"/><path d="M10 13h4"/></svg>
+        </span>
+        <span class="nav-label">Soal Cerita NLP</span>
+        <span class="nav-badge">AI</span>
+      </a>
+
+      <p class="nav-section-label">KALKULATOR</p>
+      <a href="#" class="nav-item" data-section="general" id="nav-general">
+        <span class="nav-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="16" y1="14" x2="16" y2="18"/><path d="M16 10h.01"/><path d="M12 10h.01"/><path d="M8 10h.01"/><path d="M12 14h.01"/><path d="M8 14h.01"/><path d="M12 18h.01"/><path d="M8 18h.01"/></svg>
+        </span>
+        <span class="nav-label">Kalkulator Umum</span>
+      </a>
+      <a href="#" class="nav-item" data-section="discount" id="nav-discount">
+        <span class="nav-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h.01"/><path d="M7 21a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H7z"/><path d="M16 7h.01"/><path d="M7 11h10"/><path d="M7 16h10"/></svg>
+        </span>
+        <span class="nav-label">Kalkulator Diskon</span>
+      </a>
+      <a href="#" class="nav-item" data-section="distance" id="nav-distance">
+        <span class="nav-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m2 16 20 6-6-20L2 16Z"/><path d="M9 17a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1"/></svg>
+        </span>
+        <span class="nav-label">Kalkulator Jarak</span>
+      </a>
+      <a href="#" class="nav-item" data-section="convert" id="nav-convert">
+        <span class="nav-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m16 3 4 4-4 4"/><path d="M20 7H9a4 4 0 1 0 0 8h1"/><path d="m8 21-4-4 4-4"/><path d="M4 17h11a4 4 0 1 0 0-8h-1"/></svg>
+        </span>
+        <span class="nav-label">Konversi Satuan</span>
+      </a>
+      <a href="#" class="nav-item" data-section="finance" id="nav-finance">
+        <span class="nav-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+        </span>
+        <span class="nav-label">Kalkulator Keuangan</span>
+      </a>
+
+      <p class="nav-section-label">DATA</p>
+      <a href="#" class="nav-item" data-section="history" id="nav-history">
+        <span class="nav-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/></svg>
+        </span>
+        <span class="nav-label">Riwayat Perhitungan</span>
+      </a>
+    </nav>
+
+    <div class="sidebar-footer">
+      <div class="stat-box">
+        <span class="stat-label">Total Perhitungan</span>
+        <span class="stat-value" id="totalCalcCount">0</span>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ===== OVERLAY (mobile) ===== -->
+  <div class="overlay" id="overlay"></div>
+
+  <!-- ===== MAIN WRAPPER ===== -->
+  <div class="main-wrapper">
+
+    <!-- HEADER -->
+    <header class="header">
+      <!-- Logo for Mobile (Hidden on Desktop) -->
+      <div class="logo logo-mobile">
+        <span class="logo-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+        </span>
+        <span class="logo-text">ELkulator</span>
+      </div>
+
+      <button class="hamburger" id="hamburger" aria-label="Buka Sidebar">
+        <span></span><span></span><span></span>
+      </button>
+      <div class="header-title">
+        <h1 id="pageTitle"></h1>
+        <p id="pageSubtitle"></p>
+      </div>
+      <div class="header-actions">
+        <div class="theme-toggle" id="themeToggle" title="Ganti Tema">
+          <span id="themeIcon">
+            <!-- Initial icon set by JS -->
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+          </span>
+        </div>
+      </div>
+    </header>
+
+    <!-- CONTENT AREA -->
+    <main class="content">
+
+      <!-- Global Dashboard Navigation (Persistent on Mobile) -->
+      <div class="global-nav">
+        <!-- Brand Hero banner -->
+        <div class="nlp-hero">
+          <div class="nlp-hero-text">
+            <h2>ELkulator — Kalkulator Pintar</h2>
+            <p>Solusi perhitungan cerdas dari soal cerita AI hingga kalkulator harian dan keuangan, praktis dalam satu aplikasi.</p>
+          </div>
+        </div>
+
+        <!-- Dashboard Grid -->
+        <div class="dashboard-grid">
+          <div class="nav-card" onclick="navigateTo('nlp')">
+            <span class="nav-card-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5a3 3 0 1 0-5.997.125 4 4 0 0 0-2.526 5.77 4 4 0 0 0 .52 5.586 3.001 3.001 0 0 0 5.4 1.516c.14.004.28.006.42.006q.145 0 .285-.002c1.78.36 3.51-.72 4.1-2.42A4 4 0 0 0 16 11.5a4 4 0 0 0-1.474-3.1 3 3 0 0 0-2.525-3.4H12z"/><path d="M12 18.5V13"/><path d="M10 13h4"/></svg>
+            </span>
+            <span class="nav-card-label">Soal Cerita NLP</span>
+          </div>
+          <div class="nav-card" onclick="navigateTo('general')">
+            <span class="nav-card-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="16" y1="14" x2="16" y2="18"/><path d="M16 10h.01"/><path d="M12 10h.01"/><path d="M8 10h.01"/><path d="M12 14h.01"/><path d="M8 14h.01"/><path d="M12 18h.01"/><path d="M8 18h.01"/></svg>
+            </span>
+            <span class="nav-card-label">Kalkulator Umum</span>
+          </div>
+          <div class="nav-card" onclick="navigateTo('discount')">
+            <span class="nav-card-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h.01"/><path d="M7 21a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H7z"/><path d="M16 7h.01"/><path d="M7 11h10"/><path d="M7 16h10"/></svg>
+            </span>
+            <span class="nav-card-label">Diskon & Pajak</span>
+          </div>
+          <div class="nav-card" onclick="navigateTo('distance')">
+            <span class="nav-card-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m2 16 20 6-6-20L2 16Z"/><path d="M9 17a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1"/></svg>
+            </span>
+            <span class="nav-card-label">Jarak & Waktu</span>
+          </div>
+          <div class="nav-card" onclick="navigateTo('convert')">
+            <span class="nav-card-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m16 3 4 4-4 4"/><path d="M20 7H9a4 4 0 1 0 0 8h1"/><path d="m8 21-4-4 4-4"/><path d="M4 17h11a4 4 0 1 0 0-8h-1"/></svg>
+            </span>
+            <span class="nav-card-label">Konversi Satuan</span>
+          </div>
+          <div class="nav-card" onclick="navigateTo('finance')">
+            <span class="nav-card-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+            </span>
+            <span class="nav-card-label">Keuangan & Bunga</span>
+          </div>
+          <div class="nav-card" onclick="navigateTo('history')">
+            <span class="nav-card-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/></svg>
+            </span>
+            <span class="nav-card-label">Riwayat Data</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- ==============================
+           SECTION: NLP SOAL CERITA
+      ================================== -->
+      <section class="section active" id="section-nlp">
+
+        <!-- Contoh soal -->
+        <div class="example-chips">
+          <span class="chip-label">Coba contoh:</span>
+          <button class="chip" onclick="fillExample('Harga barang 150000 diskon 25%')">Diskon</button>
+          <button class="chip" onclick="fillExample('Jarak 240 km ditempuh selama 3 jam berapa kecepatan')">Kecepatan</button>
+          <button class="chip" onclick="fillExample('Modal 2000000 untung 15 persen')">Keuntungan</button>
+        </div>
+
+        <!-- Input area -->
+        <div class="card nlp-input-card">
+          <div class="card-header">
+            <span class="card-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.828 2.828 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z"/></svg>
+            </span>
+            <h3>Input Soal Cerita</h3>
+          </div>
+          <textarea
+            id="nlpInput"
+            class="nlp-textarea"
+            placeholder="Contoh: Harga barang 100000 diskon 20%&#10;Contoh: Jarak 120 km ditempuh selama 2 jam&#10;Contoh: Modal 50000 untung 10 persen"
+            rows="4"
+          ></textarea>
+          <div class="nlp-actions">
+            <button class="btn btn-primary btn-lg" id="nlpSolveBtn" onclick="solveNLP()">
+              <span class="btn-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5a3 3 0 1 0-5.997.125 4 4 0 0 0-2.526 5.77 4 4 0 0 0 .52 5.586 3.001 3.001 0 0 0 5.4 1.516c.14.004.28.006.42.006q.145 0 .285-.002c1.78.36 3.51-.72 4.1-2.42A4 4 0 0 0 16 11.5a4 4 0 0 0-1.474-3.1 3 3 0 0 0-2.525-3.4H12z"/><path d="M12 18.5V13"/><path d="M10 13h4"/></svg>
+              </span>
+              Selesaikan Soal
+            </button>
+            <button class="btn btn-ghost" onclick="clearNLP()">
+              <span class="btn-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg>
+              </span>
+              Hapus
+            </button>
+          </div>
+        </div>
+
+        <!-- Output area -->
+        <div class="card nlp-output-card" id="nlpOutputCard" style="display:none;">
+          <div class="card-header">
+            <span class="card-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+            </span>
+            <h3>Hasil Penyelesaian</h3>
+          </div>
+          <div class="nlp-result" id="nlpResult"></div>
+        </div>
+
+        <!-- Info card -->
+        <div class="info-grid">
+          <div class="info-card">
+            <div class="info-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h.01"/><path d="M7 21a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H7z"/><path d="M16 7h.01"/><path d="M7 11h10"/><path d="M7 16h10"/></svg>
+            </div>
+            <h4>Harga & Belanja</h4>
+            <p>Kata kunci: <em>diskon, pajak, ppn, harga asli, tips</em></p>
+          </div>
+          <div class="info-card">
+            <div class="info-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m2 16 20 6-6-20L2 16Z"/><path d="M9 17a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1"/></svg>
+            </div>
+            <h4>Jarak, Kecepatan, Waktu</h4>
+            <p>Kata kunci: <em>jarak, kecepatan, laju, berapa lama, km</em></p>
+          </div>
+          <div class="info-card">
+            <div class="info-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+            </div>
+            <h4>Keuangan</h4>
+            <p>Kata kunci: <em>modal, untung, rugi, bunga, pinjaman, majemuk</em></p>
+          </div>
+          <div class="info-card">
+            <div class="info-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+            </div>
+            <h4>Statistika</h4>
+            <p>Kata kunci: <em>rata-rata, median, modus, average</em></p>
+          </div>
+          <div class="info-card">
+            <div class="info-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+            </div>
+            <h4>Geometri Datar</h4>
+            <p>Kata kunci: <em>luas/keliling persegi, segitiga, lingkaran, trapesium</em></p>
+          </div>
+          <div class="info-card">
+            <div class="info-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="7.5 4.21 12 6.81 16.5 4.21"/><polyline points="7.5 19.79 7.5 14.6 3 12"/><polyline points="21 12 16.5 14.6 16.5 19.79"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+            </div>
+            <h4>Bangun Ruang</h4>
+            <p>Kata kunci: <em>volume kubus, balok, tabung, kerucut, bola</em></p>
+          </div>
+          <div class="info-card">
+            <div class="info-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="16" y1="14" x2="16" y2="18"/><path d="M16 10h.01"/><path d="M12 10h.01"/><path d="M8 10h.01"/><path d="M12 14h.01"/><path d="M8 14h.01"/><path d="M12 18h.01"/><path d="M8 18h.01"/></svg>
+            </div>
+            <h4>Matematika Dasar</h4>
+            <p>Kata kunci: <em>fpb, kpk, akar, pangkat, pythagoras, rasio</em></p>
+          </div>
+          <div class="info-card">
+            <div class="info-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4v10.54a4 4 0 1 1-4 0V4a2 2 0 0 1 4 0Z"/></svg>
+            </div>
+            <h4>Sains & Lainnya</h4>
+            <p>Kata kunci: <em>suhu celcius/fahrenheit, bbm, skala peta, populasi</em></p>
+          </div>
+        </div>
+
+      </section><!-- /nlp -->
+
+      <!-- ==============================
+           SECTION: KALKULATOR UMUM
+      ================================== -->
+      <section class="section" id="section-general">
+        <div class="section-intro">
+          <h2>
+            <span class="intro-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="16" y1="14" x2="16" y2="18"/><path d="M16 10h.01"/><path d="M12 10h.01"/><path d="M8 10h.01"/><path d="M12 14h.01"/><path d="M8 14h.01"/><path d="M12 18h.01"/><path d="M8 18h.01"/></svg>
+            </span>
+            Kalkulator Umum
+          </h2>
+          <p>Kalkulator standar dengan operator aritmatika, persen, pangkat, dan akar.</p>
+        </div>
+
+        <div class="calc-wrapper">
+          <div class="card calc-card">
+            <!-- Display -->
+            <div class="calc-display">
+              <div class="calc-expression" id="calcExpression">&nbsp;</div>
+              <div class="calc-result" id="calcResult">0</div>
+            </div>
+            <!-- Buttons -->
+            <div class="calc-grid">
+              <!-- Row 1 -->
+              <button class="calc-btn btn-func" onclick="calcClear()">C</button>
+              <button class="calc-btn btn-func" onclick="calcDelete()">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:18px;height:18px;"><path d="M21 4H8l-7 8 7 8h13a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2z"/><line x1="18" y1="9" x2="12" y2="15"/><line x1="12" y1="9" x2="18" y2="15"/></svg>
+              </button>
+              <button class="calc-btn btn-func" onclick="calcPercent()">%</button>
+              <button class="calc-btn btn-op" onclick="calcOp('/')">÷</button>
+              <!-- Row 2 -->
+              <button class="calc-btn" onclick="calcNum('7')">7</button>
+              <button class="calc-btn" onclick="calcNum('8')">8</button>
+              <button class="calc-btn" onclick="calcNum('9')">9</button>
+              <button class="calc-btn btn-op" onclick="calcOp('*')">×</button>
+              <!-- Row 3 -->
+              <button class="calc-btn" onclick="calcNum('4')">4</button>
+              <button class="calc-btn" onclick="calcNum('5')">5</button>
+              <button class="calc-btn" onclick="calcNum('6')">6</button>
+              <button class="calc-btn btn-op" onclick="calcOp('-')">−</button>
+              <!-- Row 4 -->
+              <button class="calc-btn" onclick="calcNum('1')">1</button>
+              <button class="calc-btn" onclick="calcNum('2')">2</button>
+              <button class="calc-btn" onclick="calcNum('3')">3</button>
+              <button class="calc-btn btn-op" onclick="calcOp('+')">+</button>
+              <!-- Row 5 -->
+              <button class="calc-btn btn-func" onclick="calcSqrt()">√</button>
+              <button class="calc-btn" onclick="calcNum('0')">0</button>
+              <button class="calc-btn" onclick="calcDot()">.</button>
+              <button class="calc-btn btn-equals" onclick="calcEquals()">=</button>
+              <!-- Row 6 -->
+              <button class="calc-btn btn-func span-2" onclick="calcPower()">x²  (Pangkat)</button>
+              <button class="calc-btn btn-func span-2" onclick="calcPlusMinus()">+/−</button>
+            </div>
+          </div>
+        </div>
+      </section><!-- /general -->
+
+      <!-- ==============================
+           SECTION: KALKULATOR DISKON
+      ================================== -->
+      <section class="section" id="section-discount">
+        <div class="section-intro">
+          <h2>
+            <span class="intro-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h.01"/><path d="M7 21a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H7z"/><path d="M16 7h.01"/><path d="M7 11h10"/><path d="M7 16h10"/></svg>
+            </span>
+            Kalkulator Diskon
+          </h2>
+          <p>Hitung potongan harga dan harga akhir setelah diskon dengan format Rupiah.</p>
+        </div>
+
+        <div class="two-col">
+          <div class="card form-card">
+            <div class="card-header">
+              <span class="card-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 1 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+              </span>
+              <h3>Input Data</h3>
+            </div>
+            <div class="form-group">
+              <label for="discHarga">Harga Awal (Rp)</label>
+              <input type="number" id="discHarga" class="form-input" placeholder="Contoh: 250000" min="0" oninput="calcDiscount()" />
+            </div>
+            <div class="form-group">
+              <label for="discPersen">Persentase Diskon (%)</label>
+              <input type="number" id="discPersen" class="form-input" placeholder="Contoh: 20" min="0" max="100" oninput="calcDiscount()" />
+            </div>
+            <button class="btn btn-primary" onclick="calcDiscount()">Hitung Diskon</button>
+          </div>
+
+          <div class="card result-card" id="discountResult">
+            <div class="card-header">
+              <span class="card-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+              </span>
+              <h3>Hasil Perhitungan</h3>
+            </div>
+            <div class="result-placeholder" id="discPlaceholder">
+              <span class="placeholder-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h.01"/><path d="M7 21a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H7z"/><path d="M16 7h.01"/><path d="M7 11h10"/><path d="M7 16h10"/></svg>
+              </span>
+              <p>Masukkan data untuk melihat hasil</p>
+            </div>
+            <div class="result-rows" id="discRows" style="display:none;">
+              <div class="result-row">
+                <span class="result-label">Harga Awal</span>
+                <span class="result-val" id="discHargaAwal">—</span>
+              </div>
+              <div class="result-row">
+                <span class="result-label">Diskon</span>
+                <span class="result-val red" id="discPotongan">—</span>
+              </div>
+              <div class="result-row highlight">
+                <span class="result-label">Harga Akhir</span>
+                <span class="result-val green" id="discHargaAkhir">—</span>
+              </div>
+              <div class="savings-badge" id="discSaving"></div>
+            </div>
+          </div>
+        </div>
+      </section><!-- /discount -->
+
+      <!-- ==============================
+           SECTION: KALKULATOR JARAK
+      ================================== -->
+      <section class="section" id="section-distance">
+        <div class="section-intro">
+          <h2>
+            <span class="intro-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m2 16 20 6-6-20L2 16Z"/><path d="M9 17a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1"/></svg>
+            </span>
+            Kalkulator Jarak
+          </h2>
+          <p>Hitung jarak, kecepatan, atau waktu berdasarkan dua nilai yang diketahui.</p>
+        </div>
+
+        <div class="two-col">
+          <div class="card form-card">
+            <div class="card-header">
+              <span class="card-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+              </span>
+              <h3>Jenis Perhitungan</h3>
+            </div>
+            <div class="form-group">
+              <label for="distType">Hitung:</label>
+              <select id="distType" class="form-select" onchange="updateDistForm()">
+                <option value="kecepatan">Kecepatan (Jarak ÷ Waktu)</option>
+                <option value="jarak">Jarak (Kecepatan × Waktu)</option>
+                <option value="waktu">Waktu (Jarak ÷ Kecepatan)</option>
+              </select>
+            </div>
+            <div id="distFields"></div>
+            <button class="btn btn-primary" onclick="calcDistance()">Hitung</button>
+          </div>
+
+          <div class="card result-card">
+            <div class="card-header">
+              <span class="card-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+              </span>
+              <h3>Hasil</h3>
+            </div>
+            <div class="result-placeholder" id="distPlaceholder">
+              <span class="placeholder-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m2 16 20 6-6-20L2 16Z"/><path d="M9 17a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1"/></svg>
+              </span>
+              <p>Masukkan data untuk melihat hasil</p>
+            </div>
+            <div class="result-rows" id="distRows" style="display:none;">
+              <div class="dist-formula" id="distFormula"></div>
+              <div class="result-row highlight">
+                <span class="result-label" id="distResultLabel">Hasil</span>
+                <span class="result-val green" id="distResultVal">—</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section><!-- /distance -->
+
+      <!-- ==============================
+           SECTION: KONVERSI SATUAN
+      ================================== -->
+      <section class="section" id="section-convert">
+        <div class="section-intro">
+          <h2>
+            <span class="intro-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m16 3 4 4-4 4"/><path d="M20 7H9a4 4 0 1 0 0 8h1"/><path d="m8 21-4-4 4-4"/><path d="M4 17h11a4 4 0 1 0 0-8h-1"/></svg>
+            </span>
+            Konversi Satuan
+          </h2>
+          <p>Konversi satuan panjang, massa, dan suhu secara instan.</p>
+        </div>
+
+        <div class="two-col">
+          <div class="card form-card">
+            <div class="card-header">
+              <span class="card-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M7 12h10"/><path d="M5 18h14"/></svg>
+              </span>
+              <h3>Input Konversi</h3>
+            </div>
+            <div class="form-group">
+              <label for="convType">Jenis Konversi</label>
+              <select id="convType" class="form-select" onchange="calcConvert()">
+                <option value="cm_m">Centimeter → Meter</option>
+                <option value="m_km">Meter → Kilometer</option>
+                <option value="km_m">Kilometer → Meter</option>
+                <option value="m_cm">Meter → Centimeter</option>
+                <option value="g_kg">Gram → Kilogram</option>
+                <option value="kg_g">Kilogram → Gram</option>
+                <option value="c_f">Celcius → Fahrenheit</option>
+                <option value="f_c">Fahrenheit → Celcius</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="convValue" id="convLabel">Nilai (cm)</label>
+              <input type="number" id="convValue" class="form-input" placeholder="Masukkan nilai" oninput="calcConvert()" />
+            </div>
+          </div>
+
+          <div class="card result-card">
+            <div class="card-header">
+              <span class="card-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              </span>
+              <h3>Hasil Konversi</h3>
+            </div>
+            <div class="result-placeholder" id="convPlaceholder">
+              <span class="placeholder-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m16 3 4 4-4 4"/><path d="M20 7H9a4 4 0 1 0 0 8h1"/><path d="m8 21-4-4 4-4"/><path d="M4 17h11a4 4 0 1 0 0-8h-1"/></svg>
+              </span>
+              <p>Masukkan nilai untuk melihat hasil</p>
+            </div>
+            <div class="conv-result" id="convResult" style="display:none;">
+              <div class="conv-big" id="convBig"></div>
+              <div class="conv-formula" id="convFormula"></div>
+            </div>
+          </div>
+        </div>
+      </section><!-- /convert -->
+
+      <!-- ==============================
+           SECTION: KALKULATOR KEUANGAN
+      ================================== -->
+      <section class="section" id="section-finance">
+        <div class="section-intro">
+          <h2>
+            <span class="intro-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+            </span>
+            Kalkulator Keuangan
+          </h2>
+          <p>Hitung keuntungan usaha dan bunga pinjaman sederhana.</p>
+        </div>
+
+        <!-- Tabs -->
+        <div class="tabs">
+          <button class="tab active" data-tab="profit" onclick="switchTab('profit')">
+            <span class="tab-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+            </span>
+            Keuntungan Usaha
+          </button>
+          <button class="tab" data-tab="interest" onclick="switchTab('interest')">
+            <span class="tab-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M19 21v-4"/><path d="M15 21v-10"/><path d="M11 21v-7"/><path d="M7 21v-4"/></svg>
+            </span>
+            Bunga Pinjaman
+          </button>
+        </div>
+
+        <!-- Tab: Keuntungan -->
+        <div class="tab-panel active" id="tab-profit">
+          <div class="two-col">
+            <div class="card form-card">
+              <div class="card-header">
+                <span class="card-icon">
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+                </span>
+                <h3>Data Usaha</h3>
+              </div>
+              <div class="form-group">
+                <label for="profitModal">Modal Usaha (Rp)</label>
+                <input type="number" id="profitModal" class="form-input" placeholder="Contoh: 5000000" oninput="calcProfit()" />
+              </div>
+              <div class="form-group">
+                <label for="profitPersen">Persentase Keuntungan (%)</label>
+                <input type="number" id="profitPersen" class="form-input" placeholder="Contoh: 15" oninput="calcProfit()" />
+              </div>
+              <button class="btn btn-primary" onclick="calcProfit()">Hitung Keuntungan</button>
+            </div>
+            <div class="card result-card">
+              <div class="card-header">
+                <span class="card-icon">
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m20 7-8-4-8 4m16 0-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/></svg>
+                </span>
+                <h3>Hasil</h3>
+              </div>
+              <div class="result-placeholder" id="profitPlaceholder">
+                <span class="placeholder-icon">
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+                </span>
+                <p>Masukkan data</p>
+              </div>
+              <div class="result-rows" id="profitRows" style="display:none;">
+                <div class="result-row"><span class="result-label">Modal</span><span class="result-val" id="profitModalOut">—</span></div>
+                <div class="result-row"><span class="result-label">Keuntungan</span><span class="result-val green" id="profitLabaOut">—</span></div>
+                <div class="result-row highlight"><span class="result-label">Total Pendapatan</span><span class="result-val green" id="profitTotalOut">—</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab: Bunga -->
+        <div class="tab-panel" id="tab-interest">
+          <div class="two-col">
+            <div class="card form-card">
+              <div class="card-header">
+                <span class="card-icon">
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M19 21v-4"/><path d="M15 21v-10"/><path d="M11 21v-7"/><path d="M7 21v-4"/></svg>
+                </span>
+                <h3>Data Pinjaman</h3>
+              </div>
+              <div class="form-group">
+                <label for="intModal">Pokok Pinjaman (Rp)</label>
+                <input type="number" id="intModal" class="form-input" placeholder="Contoh: 10000000" oninput="calcInterest()" />
+              </div>
+              <div class="form-group">
+                <label for="intPersen">Suku Bunga per Tahun (%)</label>
+                <input type="number" id="intPersen" class="form-input" placeholder="Contoh: 8" oninput="calcInterest()" />
+              </div>
+              <div class="form-group">
+                <label for="intTahun">Jangka Waktu (Tahun)</label>
+                <input type="number" id="intTahun" class="form-input" placeholder="Contoh: 2" oninput="calcInterest()" />
+              </div>
+              <button class="btn btn-primary" onclick="calcInterest()">Hitung Bunga</button>
+            </div>
+            <div class="card result-card">
+              <div class="card-header">
+                <span class="card-icon">
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+                </span>
+                <h3>Hasil</h3>
+              </div>
+              <div class="result-placeholder" id="intPlaceholder">
+                <span class="placeholder-icon">
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M19 21v-4"/><path d="M15 21v-10"/><path d="M11 21v-7"/><path d="M7 21v-4"/></svg>
+                </span>
+                <p>Masukkan data</p>
+              </div>
+              <div class="result-rows" id="intRows" style="display:none;">
+                <div class="result-row"><span class="result-label">Pokok</span><span class="result-val" id="intModalOut">—</span></div>
+                <div class="result-row"><span class="result-label">Total Bunga</span><span class="result-val red" id="intBungaOut">—</span></div>
+                <div class="result-row highlight"><span class="result-label">Total Bayar</span><span class="result-val" id="intTotalOut">—</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </section><!-- /finance -->
+
+      <!-- ==============================
+           SECTION: RIWAYAT
+      ================================== -->
+      <section class="section" id="section-history">
+        <div class="section-intro">
+          <h2>
+            <span class="intro-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/></svg>
+            </span>
+            Riwayat Perhitungan
+          </h2>
+          <p>Semua perhitungan tersimpan otomatis di perangkat Anda.</p>
+        </div>
+
+        <div class="history-toolbar">
+          <div class="history-stats">
+            <div class="hstat-card">
+              <span class="hstat-num" id="histTotal">0</span>
+              <span class="hstat-label">Total Riwayat</span>
+            </div>
+          </div>
+          <button class="btn btn-danger" onclick="clearHistory()">
+            <span class="btn-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg>
+            </span>
+            Hapus Semua Riwayat
+          </button>
+        </div>
+
+        <div class="history-list" id="historyList">
+          <div class="empty-state">
+            <span>📭</span>
+            <p>Belum ada riwayat perhitungan.</p>
+            <small>Lakukan perhitungan untuk melihat riwayat di sini.</small>
+          </div>
+        </div>
+      </section><!-- /history -->
+
+    </main><!-- /content -->
+
+    <!-- FOOTER -->
+    <footer class="footer">
+      <div class="footer-inner">
+        <span>⚡ <strong>ELkulator</strong> — Kalkulator Pintar Multi-Fitur</span>
+        <span>Dibuat dengan Vibe Coding menggunakan HTML, CSS & JavaScript</span>
+        <span>© 2025 Proyek Akhir Pemrograman Web</span>
+      </div>
+    </footer>
+
+  </div><!-- /main-wrapper -->
+
+  <!-- TOAST NOTIFICATION -->
+  <div class="toast" id="toast"></div>
+
+  <script src="script.js"></script>
+  <script src="nlp_addon.js"></script>
+</body>
+</html>
